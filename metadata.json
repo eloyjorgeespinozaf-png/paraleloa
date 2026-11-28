@@ -1,0 +1,6 @@
+{
+  "name": "Control de Asistencia ECEME - 2do. Ciclo Paralelo A",
+  "description": "Aplicación interactiva para el control de asistencia en tiempo real del personal militar del 2do. Ciclo de la ECEME (Paralelo A).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

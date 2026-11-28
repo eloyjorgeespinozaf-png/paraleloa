@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Control de Asistencia ECEME - 2do. Ciclo Paralelo A</title>
+    <meta
+      name="description"
+      content="Aplicación interactiva para el control de asistencia en tiempo real del personal militar del 2do. Ciclo de la ECEME (Paralelo A)."
+    />
+    <meta
+      property="og:title"
+      content="Control de Asistencia ECEME - 2do. Ciclo Paralelo A"
+    />
+    <meta
+      property="og:description"
+      content="Aplicación interactiva para el control de asistencia en tiempo real del personal militar del 2do. Ciclo de la ECEME (Paralelo A)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Meta-etiquetas PWA para instalación como aplicación nativa -->
+    <meta name="theme-color" content="#141e2b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="ECEME II-A" />
+    <meta name="application-name" content="ECEME II-A" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23162231'/%3E%3Crect x='10' y='10' width='108' height='108' rx='18' fill='none' stroke='%236c8f32' stroke-width='5'/%3E%3Cpath d='M64 26 L96 42 V66 C96 86 81 101 64 108 C47 101 32 86 32 66 V42 Z' fill='%234f6e22' stroke='%23b5d66b' stroke-width='4'/%3E%3Cpath d='M48 66 L59 77 L82 52' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link
+      id="pwa-apple-icon"
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23162231'/%3E%3Cpath d='M90 34 L138 56 V92 C138 122 116 144 90 154 C64 144 42 122 42 92 V56 Z' fill='%234f6e22' stroke='%23b5d66b' stroke-width='6'/%3E%3Cpath d='M68 92 L84 108 L116 72' fill='none' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link
+      id="pwa-manifest"
+      rel="manifest"
+      href="data:application/manifest+json;charset=utf-8,%7B%22id%22%3A%22.%2F%22%2C%22name%22%3A%22Control%20de%20Asistencia%20ECEME%20-%202do.%20Ciclo%20Paralelo%20A%22%2C%22short_name%22%3A%22ECEME%20II-A%22%2C%22description%22%3A%22Control%20de%20asistencia%20del%20personal%20militar%20del%202do.%20Ciclo%20de%20la%20ECEME%20(Paralelo%20A).%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22background_color%22%3A%22%23111923%22%2C%22theme_color%22%3A%22%23141e2b%22%7D"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-canvas: #121a24;
+        --bg-canvas-top: #182330;
+        --navy-surface-top: #1d2b3c;
+        --navy-surface-bottom: #131d29;
+        --navy-border: #2c3e54;
+        --navy-deep: #0b1118;
+
+        --slate-metal-top: #263445;
+        --slate-metal-bottom: #1a2533;
+        --slate-border: #3a4d63;
+
+        /* Estado FALTA: gris pizarra / rojo oscuro en alto relieve */
+        --falta-top: #3e2b31;
+        --falta-mid: #312127;
+        --falta-bottom: #26191e;
+        --falta-lip: #160e11;
+        --falta-border: #553b44;
+        --falta-highlight: rgba(255, 224, 224, 0.14);
+        --falta-accent: #f39590;
+        --falta-text: #f3eeef;
+
+        /* Estado PRESENTE: verde olivo brillante en alto relieve */
+        --presente-top: #729830;
+        --presente-mid: #5b7d22;
+        --presente-bottom: #486618;
+        --presente-lip: #2b3f0c;
+        --presente-border: #90ba46;
+        --presente-highlight: rgba(236, 255, 194, 0.36);
+        --presente-accent: #e9ffbf;
+        --presente-text: #ffffff;
+
+        --text-primary: #eef2f6;
+        --text-muted: #a6b4c4;
+        --focus-ring: #c8e870;
+
+        --font-display: 'Barlow Condensed', system-ui, -apple-system, 'Segoe UI',
+          sans-serif;
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI',
+          sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(72, 102, 46, 0.14) 0%,
+            rgba(18, 26, 36, 0) 52%
+          ),
+          linear-gradient(180deg, var(--bg-canvas-top) 0%, var(--bg-canvas) 100%);
+        color: var(--text-primary);
+        padding-bottom: max(28px, env(safe-area-inset-bottom));
+        overscroll-behavior-y: contain;
+      }
+
+      /* Panel de Control fijo en la parte superior */
+      .dashboard-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: linear-gradient(
+          180deg,
+          var(--navy-surface-top) 0%,
+          var(--navy-surface-bottom) 100%
+        );
+        border-bottom: 2px solid var(--navy-deep);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 6px 18px rgba(0, 0, 0, 0.48),
+          0 1px 0 rgba(95, 128, 60, 0.25);
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: 12px;
+        padding-left: max(14px, env(safe-area-inset-left));
+        padding-right: max(14px, env(safe-area-inset-right));
+      }
+
+      .header-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .unit-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 8px;
+      }
+
+      .unit-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .unit-emblem {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #5f7f29 0%, #3e5718 100%);
+        border: 1px solid #84ab3e;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          0 2px 0 #23330b,
+          0 3px 6px rgba(0, 0, 0, 0.45);
+      }
+
+      .unit-emblem svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+      }
+
+      .unit-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .unit-cycle {
+        font-family: var(--font-display);
+        font-size: clamp(0.88rem, 1.8vw, 1rem);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Indicadores del Parte en Alto Relieve 3D */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-plate {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 6px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--slate-border);
+        background: linear-gradient(
+          180deg,
+          var(--slate-metal-top) 0%,
+          var(--slate-metal-bottom) 100%
+        );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+          0 3px 0 #0c131c,
+          0 5px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .stat-plate--present {
+        border-color: #6b8e30;
+        background: linear-gradient(180deg, #324618 0%, #223110 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(190, 238, 110, 0.24),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+          0 3px 0 #151f09,
+          0 5px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .stat-plate--absent {
+        border-color: #68424b;
+        background: linear-gradient(180deg, #3d242b 0%, #2a181d 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 190, 190, 0.18),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+          0 3px 0 #180d10,
+          0 5px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .stat-label {
+        font-family: var(--font-display);
+        font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #c2cedb;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .stat-plate--present .stat-label {
+        color: #cbe88f;
+      }
+
+      .stat-plate--absent .stat-label {
+        color: #ebb7b4;
+      }
+
+      .stat-value {
+        margin-top: 2px;
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 4.6vw, 2.05rem);
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+        text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+        transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .stat-plate--present .stat-value {
+        color: #c7f06e;
+      }
+
+      .stat-plate--absent .stat-value {
+        color: #ff9f9a;
+      }
+
+      .stat-value.is-updated {
+        transform: scale(1.12);
+      }
+
+      /* Contenedor principal de la nómina */
+      .roster-main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 16px max(14px, env(safe-area-inset-right)) 24px
+          max(14px, env(safe-area-inset-left));
+      }
+
+      .roster-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      @media (min-width: 760px) {
+        .dashboard-header {
+          padding-top: 14px;
+          padding-bottom: 14px;
+        }
+
+        .header-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+        }
+
+        .unit-bar {
+          border-bottom: none;
+          padding-bottom: 0;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 3px;
+        }
+
+        .stats-grid {
+          width: 440px;
+          flex-shrink: 0;
+          gap: 12px;
+        }
+
+        .roster-main {
+          padding-top: 22px;
+        }
+
+        .roster-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+      }
+
+      @media (min-width: 1140px) {
+        .roster-list {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+      }
+
+      /* Botón táctil en alto relieve 3D */
+      .officer-btn {
+        width: 100%;
+        min-height: 64px;
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--falta-border);
+        background: linear-gradient(
+          180deg,
+          var(--falta-top) 0%,
+          var(--falta-mid) 58%,
+          var(--falta-bottom) 100%
+        );
+        color: var(--falta-text);
+        text-align: left;
+        font-family: var(--font-body);
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        position: relative;
+        box-shadow:
+          inset 0 1px 0 var(--falta-highlight),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+          0 5px 0 var(--falta-lip),
+          0 8px 14px rgba(0, 0, 0, 0.42);
+        transition:
+          transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1),
+          filter 140ms ease;
+      }
+
+      .officer-btn:hover {
+        filter: brightness(1.06);
+      }
+
+      .officer-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          inset 0 2px 3px rgba(0, 0, 0, 0.32),
+          0 2px 0 var(--falta-lip),
+          0 3px 6px rgba(0, 0, 0, 0.36);
+      }
+
+      .officer-btn:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      /* Estado activo PRESENTE: verde olivo brillante 3D */
+      .officer-btn.is-present {
+        border-color: var(--presente-border);
+        background: linear-gradient(
+          180deg,
+          var(--presente-top) 0%,
+          var(--presente-mid) 56%,
+          var(--presente-bottom) 100%
+        );
+        color: var(--presente-text);
+        box-shadow:
+          inset 0 1px 0 var(--presente-highlight),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+          0 5px 0 var(--presente-lip),
+          0 8px 16px rgba(24, 38, 8, 0.5);
+      }
+
+      .officer-btn.is-present:active {
+        transform: translateY(3px);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 0, 0, 0.28),
+          0 2px 0 var(--presente-lip),
+          0 3px 6px rgba(24, 38, 8, 0.44);
+      }
+
+      /* Placa numérica en bajo relieve */
+      .officer-index {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+        color: #d6c5ca;
+        background: rgba(12, 8, 10, 0.36);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 0, 0, 0.45),
+          0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .officer-btn.is-present .officer-index {
+        color: var(--presente-accent);
+        background: rgba(24, 38, 8, 0.34);
+        border-color: rgba(233, 255, 191, 0.22);
+        box-shadow:
+          inset 0 2px 4px rgba(15, 25, 4, 0.45),
+          0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      .officer-name {
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: 0.015em;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+        word-break: break-word;
+      }
+
+      .officer-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        white-space: nowrap;
+        color: var(--falta-accent);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+      }
+
+      .officer-btn.is-present .officer-status {
+        color: var(--presente-accent);
+      }
+
+      .status-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .officer-btn,
+        .stat-value {
+          transition: none;
+        }
+        .officer-btn:active {
+          transform: none;
+        }
+        .stat-value.is-updated {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="dashboard-header" role="banner">
+      <div class="header-inner">
+        <div class="unit-bar">
+          <div class="unit-brand">
+            <div class="unit-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5.5V11.5C4 16.6 7.4 21.1 12 22.5C16.6 21.1 20 16.6 20 11.5V5.5L12 2Z" />
+                <path d="M8.5 12.2L10.8 14.5L15.6 9.6" />
+              </svg>
+            </div>
+            <h1 class="unit-title">ECEME — 2do. Ciclo · Paralelo "A"</h1>
+          </div>
+          <span class="unit-cycle">Parte de Asistencia</span>
+        </div>
+
+        <section
+          class="stats-grid"
+          aria-label="Resumen del parte de asistencia"
+          aria-live="polite"
+        >
+          <div class="stat-plate">
+            <span class="stat-label">EFECTIVO TOTAL</span>
+            <span class="stat-value" id="count-total">33</span>
+          </div>
+          <div class="stat-plate stat-plate--present">
+            <span class="stat-label">PRESENTES</span>
+            <span class="stat-value" id="count-present">0</span>
+          </div>
+          <div class="stat-plate stat-plate--absent">
+            <span class="stat-label">FALTAS</span>
+            <span class="stat-value" id="count-absent">33</span>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <main class="roster-main" aria-label="Nómina del personal militar">
+      <ol class="roster-list" id="roster-list"></ol>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const PERSONAL = [
+          'MY. CAB. ABUNA ALARCON ALVARO JOSE',
+          'MY. LOG. ALTAMIRANO CAVA CHRISTIAN',
+          'MY. ING. BARRIENTOS LLANOS MARIA LUISA',
+          'MY. CAB. CALDERON CARTAGENA ALDO MAURICIO',
+          'MY. INF. CAMACHO ORELLANA EIGNAR OSCAR',
+          'MY. INF. CAREAGA TELLEZ MAIKOL',
+          'MY. CAB. CARVAJAL MALDONADO CARLOS ANDRES',
+          'MY. CAB. CARVAJAL SALINAS ALAN SVEN',
+          'MY. ART. CESPEDES ROCHA JORGE ARMANDO',
+          'MY. INF. CHAVARRIA VILLEGAS ALEJANDRO',
+          'MY. INF. CONTRERAS SANCHEZ WILLAMS TONIO',
+          'MY. ING. COVARRUBIAS GARCIA LUPE',
+          'MY. INF. CRUZ YAIBONA JOSE LUIS',
+          'MY. INF. ESPINOZA FERNANDEZ ELOY JORGE',
+          'MY. ART. GIRONDA PORREZ OSCAR',
+          'MY. INF. LEONARDINI URIONA RUBEN ORLANDO',
+          'MY. INF. MACIAS BALDERRAMA DIEGO RONALD',
+          'MY. CAB. MENDIETA MONTERO GABRIEL',
+          'MY. INF. PALACIOS MOLINA ROGER TOMAS',
+          'MY. CAB. PARRADO CLAROS DENNYS JORGE',
+          'MY. INF. PECHO QUIROZ DANTON BERENIZ',
+          'MY. INF. PEREIRA AREVALO BRAYAN ALBERTO',
+          'MY. COM. PORTUGUEZ JILAMITA SHIRLEY',
+          'MY. INF. QUIROGA JORDAN MANUEL JAIME',
+          'MY. ART. QUISBERT TICONA JUAN PABLO',
+          'MY. ING. ROJAS CATACORA JHON HENRY',
+          'MY. ART. ROMERO SANDOVAL CARLOS ALBERTO',
+          'MY. CAB. SALAZAR SUAREZ GUIDO GROVER',
+          'MY. INF. SORIA URIONA RODNEY JENNER',
+          'MY. INF. TERAN CASTRO JUAN PABLO',
+          'MY. LOG. VALERO LAURA FRANKLIN IVAN',
+          'MY. LOG. VARGAS BALDERRAMA JANDERY',
+          'MY. ART. VILLARROEL HERBAS DENNIS'
+        ];
+
+        const ICON_FALTA =
+          '<svg class="status-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+          '<circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.8"/>' +
+          '<path d="M7.2 7.2L12.8 12.8M12.8 7.2L7.2 12.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+          '</svg>';
+
+        const ICON_PRESENTE =
+          '<svg class="status-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+          '<circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.8"/>' +
+          '<path d="M6.4 10.2L8.9 12.7L13.8 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>';
+
+        const rosterList = document.getElementById('roster-list');
+        const countTotalEl = document.getElementById('count-total');
+        const countPresentEl = document.getElementById('count-present');
+        const countAbsentEl = document.getElementById('count-absent');
+
+        const attendanceState = new Array(PERSONAL.length).fill(false);
+        const totalPersonnel = PERSONAL.length;
+        let presentCount = 0;
+
+        countTotalEl.textContent = String(totalPersonnel);
+        countPresentEl.textContent = '0';
+        countAbsentEl.textContent = String(totalPersonnel);
+
+        function pulseCounter(el) {
+          el.classList.remove('is-updated');
+          void el.offsetWidth;
+          el.classList.add('is-updated');
+          window.setTimeout(function () {
+            el.classList.remove('is-updated');
+          }, 150);
+        }
+
+        function updateDashboard() {
+          countPresentEl.textContent = String(presentCount);
+          countAbsentEl.textContent = String(totalPersonnel - presentCount);
+          pulseCounter(countPresentEl);
+          pulseCounter(countAbsentEl);
+        }
+
+        function renderRoster() {
+          const fragment = document.createDocumentFragment();
+
+          PERSONAL.forEach(function (fullName, idx) {
+            const li = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'officer-btn';
+            button.setAttribute('aria-pressed', 'false');
+            button.dataset.index = String(idx);
+
+            const orderText = String(idx + 1).padStart(2, '0');
+
+            const indexSpan = document.createElement('span');
+            indexSpan.className = 'officer-index';
+            indexSpan.textContent = orderText;
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'officer-name';
+            nameSpan.textContent = fullName;
+
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'officer-status';
+            statusSpan.innerHTML = ICON_FALTA + '<span>FALTA</span>';
+
+            button.appendChild(indexSpan);
+            button.appendChild(nameSpan);
+            button.appendChild(statusSpan);
+
+            button.addEventListener('click', function () {
+              const isNowPresent = !attendanceState[idx];
+              attendanceState[idx] = isNowPresent;
+              presentCount += isNowPresent ? 1 : -1;
+
+              button.classList.toggle('is-present', isNowPresent);
+              button.setAttribute('aria-pressed', String(isNowPresent));
+              statusSpan.innerHTML = isNowPresent
+                ? ICON_PRESENTE + '<span>PRESENTE</span>'
+                : ICON_FALTA + '<span>FALTA</span>';
+
+              updateDashboard();
+            });
+
+            li.appendChild(button);
+            fragment.appendChild(li);
+          });
+
+          rosterList.appendChild(fragment);
+        }
+
+        // Genera icono PNG en memoria para compatibilidad nativa en iOS/Android
+        function hydrateNativeAppIcon() {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            ctx.fillStyle = '#141e2b';
+            ctx.fillRect(0, 0, 180, 180);
+
+            ctx.beginPath();
+            ctx.moveTo(90, 30);
+            ctx.lineTo(142, 54);
+            ctx.lineTo(142, 94);
+            ctx.bezierCurveTo(142, 126, 118, 146, 90, 156);
+            ctx.bezierCurveTo(62, 146, 38, 126, 38, 94);
+            ctx.lineTo(38, 54);
+            ctx.closePath();
+            ctx.fillStyle = '#557822';
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#a9cf59';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(67, 94);
+            ctx.lineTo(84, 111);
+            ctx.lineTo(116, 74);
+            ctx.lineWidth = 11;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            const pngDataUrl = canvas.toDataURL('image/png');
+            const appleIcon = document.getElementById('pwa-apple-icon');
+            if (appleIcon) {
+              appleIcon.setAttribute('href', pngDataUrl);
+            }
+          } catch (_) {
+            // Mantiene el icono SVG embebido por defecto
+          }
+        }
+
+        renderRoster();
+        hydrateNativeAppIcon();
+      })();
+    </script>
+  </body>
+</html>
