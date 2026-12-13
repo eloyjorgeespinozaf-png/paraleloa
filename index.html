@@ -168,8 +168,8 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.12),
           0 6px 18px rgba(0, 0, 0, 0.48),
           0 1px 0 rgba(95, 128, 60, 0.25);
-        padding-top: max(10px, env(safe-area-inset-top));
-        padding-bottom: 12px;
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: 10px;
         padding-left: max(14px, env(safe-area-inset-left));
         padding-right: max(14px, env(safe-area-inset-right));
       }
@@ -179,7 +179,7 @@
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
       }
 
       .unit-bar {
@@ -188,7 +188,7 @@
         justify-content: space-between;
         gap: 12px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding-bottom: 8px;
+        padding-bottom: 6px;
       }
 
       .unit-brand {
@@ -199,8 +199,8 @@
       }
 
       .unit-emblem {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         flex-shrink: 0;
         display: grid;
         place-items: center;
@@ -214,15 +214,15 @@
       }
 
       .unit-emblem svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
         display: block;
       }
 
       .unit-title {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+        font-size: clamp(1.08rem, 2.4vw, 1.45rem);
         font-weight: 700;
         letter-spacing: 0.04em;
         line-height: 1.1;
@@ -234,7 +234,7 @@
 
       .unit-cycle {
         font-family: var(--font-display);
-        font-size: clamp(0.88rem, 1.8vw, 1rem);
+        font-size: clamp(0.84rem, 1.8vw, 1rem);
         font-weight: 600;
         letter-spacing: 0.06em;
         color: var(--text-muted);
@@ -255,7 +255,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 8px 6px 9px;
+        padding: 6px 6px 7px;
         border-radius: 8px;
         border: 1px solid var(--slate-border);
         background: linear-gradient(
@@ -292,7 +292,7 @@
 
       .stat-label {
         font-family: var(--font-display);
-        font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+        font-size: clamp(0.68rem, 2.1vw, 0.84rem);
         font-weight: 700;
         letter-spacing: 0.08em;
         color: #c2cedb;
@@ -311,7 +311,7 @@
       .stat-value {
         margin-top: 2px;
         font-family: var(--font-display);
-        font-size: clamp(1.55rem, 4.6vw, 2.05rem);
+        font-size: clamp(1.42rem, 4.2vw, 1.95rem);
         font-weight: 700;
         line-height: 1;
         font-variant-numeric: tabular-nums;
@@ -336,16 +336,105 @@
       .roster-main {
         max-width: 1240px;
         margin: 0 auto;
-        padding: 16px max(14px, env(safe-area-inset-right)) 28px
+        padding: 14px max(14px, env(safe-area-inset-right)) 28px
           max(14px, env(safe-area-inset-left));
       }
 
-      /* Barra de acciones de control (Sacar Totales y Reiniciar) */
+      /* Pestañas principales de navegación en alto relieve */
+      .view-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 6px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+        border: 1px solid var(--navy-border);
+        background: rgba(11, 17, 24, 0.65);
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+      }
+
+      .view-tab-btn {
+        min-height: 46px;
+        padding: 8px 12px;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        white-space: nowrap;
+        transition:
+          background 140ms ease,
+          color 140ms ease,
+          transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 140ms ease;
+      }
+
+      .view-tab-btn:hover {
+        color: #ffffff;
+      }
+
+      .view-tab-btn.is-active {
+        color: #ffffff;
+        border-color: var(--action-olive-border);
+        background: linear-gradient(
+          180deg,
+          var(--action-olive-top) 0%,
+          var(--action-olive-bottom) 100%
+        );
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        box-shadow:
+          inset 0 1px 0 rgba(235, 255, 190, 0.32),
+          0 3px 0 var(--action-olive-lip),
+          0 4px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .view-tab-btn--absent.is-active {
+        border-color: #8f4c54;
+        background: linear-gradient(180deg, #682b33 0%, #481a20 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 200, 200, 0.24),
+          0 3px 0 #260c10,
+          0 4px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .view-tab-btn:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .tab-count {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.92;
+      }
+
+      .tab-panel[hidden] {
+        display: none;
+      }
+
+      /* Barra de acciones de control */
       .control-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
+      }
+
+      .control-actions--three {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .control-actions--three .action-btn--full-mobile {
+        grid-column: 1 / -1;
       }
 
       .control-actions--bottom {
@@ -358,9 +447,9 @@
         padding: 10px 14px;
         border-radius: 9px;
         font-family: var(--font-display);
-        font-size: 1.02rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
@@ -426,6 +515,24 @@
           0 3px 6px rgba(0, 0, 0, 0.35);
       }
 
+      .action-btn--filter-active {
+        border: 1px solid #8a9fb8;
+        background: linear-gradient(180deg, #3b4f66 0%, #273647 100%);
+        color: #ffffff;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 4px 0 #121a24,
+          0 6px 12px rgba(0, 0, 0, 0.42);
+      }
+
+      .action-btn--filter-active:active {
+        transform: translateY(2px);
+        box-shadow:
+          inset 0 2px 3px rgba(0, 0, 0, 0.34),
+          0 2px 0 #121a24,
+          0 3px 6px rgba(0, 0, 0, 0.35);
+      }
+
       .action-btn--danger {
         border: 1px solid var(--danger-border);
         background: linear-gradient(
@@ -460,7 +567,7 @@
         margin: 0 0 14px;
         font-size: 0.84rem;
         color: var(--text-muted);
-        line-height: 1.4;
+        line-height: 1.45;
       }
 
       .roster-list {
@@ -472,10 +579,249 @@
         gap: 13px;
       }
 
+      /* Ocultar oficiales marcados como PRESENTE cuando el filtro está activo */
+      .officer-row.is-hidden-present {
+        display: none;
+      }
+
+      /* Estado vacío cuando todos están presentes */
+      .empty-state-card {
+        padding: 28px 20px;
+        border-radius: 12px;
+        border: 1px solid #6b8e30;
+        background: linear-gradient(180deg, #273812 0%, #1a260b 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(210, 245, 140, 0.2),
+          0 6px 16px rgba(0, 0, 0, 0.42);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .empty-state-card[hidden] {
+        display: none;
+      }
+
+      .empty-state-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #d7f88c;
+      }
+
+      .empty-state-text {
+        margin: 0;
+        max-width: 460px;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        color: #dbe9c2;
+      }
+
+      .empty-state-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      /* Vista de Pestaña 2: PARTE DE ASISTENCIA — SOLO FALTAS Y UBICACIÓN */
+      .parte-card {
+        border-radius: 12px;
+        border: 1px solid var(--navy-border);
+        background: linear-gradient(
+          180deg,
+          var(--navy-surface-top) 0%,
+          #131c28 100%
+        );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 8px 22px rgba(0, 0, 0, 0.48);
+        overflow: hidden;
+      }
+
+      .parte-header {
+        padding: 16px 16px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(11, 17, 24, 0.42);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .parte-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.18rem, 3.2vw, 1.48rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .parte-meta {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .parte-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .parte-table-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 8px;
+      }
+
+      .parte-section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #f3b2ae;
+      }
+
+      .parte-section-count {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .absent-report-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .absent-report-item {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 13px;
+        border-radius: 9px;
+        border: 1px solid var(--falta-border);
+        background: linear-gradient(
+          180deg,
+          var(--falta-top) 0%,
+          var(--falta-bottom) 100%
+        );
+        box-shadow:
+          inset 0 1px 0 var(--falta-highlight),
+          0 4px 0 var(--falta-lip),
+          0 6px 12px rgba(0, 0, 0, 0.36);
+      }
+
+      .absent-report-order {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #e4d2d6;
+        background: rgba(12, 8, 10, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+      }
+
+      .absent-report-details {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .absent-report-name {
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.28;
+        word-break: break-word;
+      }
+
+      .absent-report-loc {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--amber-loc);
+        line-height: 1.3;
+      }
+
+      .absent-report-loc--none {
+        color: #c8b6ba;
+        font-weight: 500;
+      }
+
+      .absent-report-edit-btn {
+        min-height: 44px;
+        padding: 8px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--slate-border);
+        background: linear-gradient(
+          180deg,
+          var(--slate-metal-top) 0%,
+          var(--slate-metal-bottom) 100%
+        );
+        color: #dce6f2;
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 3px 0 var(--slate-lip);
+      }
+
+      .absent-report-edit-btn.has-location {
+        border-color: #9e823c;
+        background: linear-gradient(180deg, #4b3f1e 0%, #332a12 100%);
+        color: var(--amber-loc);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 232, 160, 0.25),
+          0 3px 0 #1c1608;
+      }
+
+      .absent-report-edit-btn:active {
+        transform: translateY(2px);
+      }
+
+      .absent-report-edit-btn:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
       @media (min-width: 760px) {
         .dashboard-header {
-          padding-top: 14px;
-          padding-bottom: 14px;
+          padding-top: 12px;
+          padding-bottom: 12px;
         }
 
         .header-inner {
@@ -500,22 +846,34 @@
         }
 
         .roster-main {
-          padding-top: 20px;
+          padding-top: 18px;
         }
 
-        .control-actions {
+        .view-tabs {
+          max-width: 520px;
+        }
+
+        .control-actions,
+        .control-actions--three {
           display: flex;
+          flex-wrap: wrap;
           justify-content: flex-end;
           gap: 12px;
         }
 
         .control-actions .action-btn {
-          min-width: 196px;
+          min-width: 184px;
         }
 
         .roster-list {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px;
+        }
+
+        .absent-report-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
         }
       }
 
@@ -1110,6 +1468,7 @@
         .officer-btn,
         .officer-loc-btn,
         .action-btn,
+        .view-tab-btn,
         .preset-btn,
         .stat-value,
         .modal-backdrop,
@@ -1165,48 +1524,168 @@
       </div>
     </header>
 
-    <main class="roster-main" aria-label="Nómina del personal militar">
-      <div class="control-actions" aria-label="Acciones del control de asistencia">
-        <button type="button" class="action-btn action-btn--primary" id="btn-totals-top">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-            <rect x="9" y="3" width="6" height="4" rx="1" />
-            <path d="M9 12h6M9 16h4" />
-          </svg>
-          Sacar Totales
+    <main class="roster-main" aria-label="Control y Parte de Asistencia">
+      <!-- Pestañas de navegación -->
+      <nav class="view-tabs" role="tablist" aria-label="Vistas del control">
+        <button
+          type="button"
+          role="tab"
+          id="tab-control"
+          class="view-tab-btn is-active"
+          aria-selected="true"
+          aria-controls="panel-control"
+        >
+          Control de Lista
+          <span class="tab-count" id="tab-count-control">(33)</span>
         </button>
-        <button type="button" class="action-btn action-btn--secondary" id="btn-reset-top">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
-          Reiniciar Control
+        <button
+          type="button"
+          role="tab"
+          id="tab-parte-faltas"
+          class="view-tab-btn view-tab-btn--absent"
+          aria-selected="false"
+          aria-controls="panel-parte-faltas"
+        >
+          Parte de Faltas
+          <span class="tab-count" id="tab-count-faltas">(33)</span>
         </button>
-      </div>
+      </nav>
 
-      <p class="roster-hint">
-        Toca un nombre para marcar Presente o Falta · Usa el botón «Lugar» para registrar dónde se encuentra cada oficial.
-      </p>
+      <!-- PESTAÑA 1: Control interactivo de la nómina -->
+      <section
+        id="panel-control"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-control"
+      >
+        <div
+          class="control-actions control-actions--three"
+          aria-label="Acciones del control de asistencia"
+        >
+          <button
+            type="button"
+            class="action-btn action-btn--filter-active action-btn--full-mobile"
+            id="btn-toggle-present"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+            <span id="toggle-present-label">Solo Faltan (Ocultar Presentes)</span>
+          </button>
+          <button type="button" class="action-btn action-btn--primary" id="btn-totals-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+            Sacar Totales
+          </button>
+          <button type="button" class="action-btn action-btn--secondary" id="btn-reset-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Reiniciar Control
+          </button>
+        </div>
 
-      <ol class="roster-list" id="roster-list"></ol>
+        <p class="roster-hint" id="roster-hint">
+          Toca un nombre para marcar Presente (se ocultará de la lista para dejar solo a los que faltan). Usa «Lugar» para indicar dónde está.
+        </p>
 
-      <div class="control-actions control-actions--bottom" aria-label="Finalizar o reiniciar el control">
-        <button type="button" class="action-btn action-btn--primary" id="btn-totals-bottom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-            <rect x="9" y="3" width="6" height="4" rx="1" />
-            <path d="M9 12h6M9 16h4" />
-          </svg>
-          Sacar Totales
-        </button>
-        <button type="button" class="action-btn action-btn--secondary" id="btn-reset-bottom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
-          Reiniciar Control
-        </button>
-      </div>
+        <ol class="roster-list" id="roster-list"></ol>
+
+        <div class="empty-state-card" id="all-present-empty" hidden>
+          <h2 class="empty-state-title">Sin Novedades · 33 / 33 Presentes</h2>
+          <p class="empty-state-text">
+            Todo el personal del 2do. Ciclo (Paralelo «A») ha sido marcado como PRESENTE. No quedan faltas pendientes en la lista.
+          </p>
+          <div class="empty-state-actions">
+            <button type="button" class="action-btn action-btn--secondary" id="btn-show-all-from-empty">
+              Mostrar Todos (33)
+            </button>
+            <button type="button" class="action-btn action-btn--primary" id="btn-reset-from-empty">
+              Reiniciar Control
+            </button>
+          </div>
+        </div>
+
+        <div class="control-actions control-actions--bottom" aria-label="Finalizar o reiniciar el control">
+          <button type="button" class="action-btn action-btn--primary" id="btn-totals-bottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+            Sacar Totales
+          </button>
+          <button type="button" class="action-btn action-btn--secondary" id="btn-reset-bottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Reiniciar Control
+          </button>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 2: PARTE DE ASISTENCIA — SOLO QUIENES FALTAN Y SU UBICACIÓN -->
+      <section
+        id="panel-parte-faltas"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-parte-faltas"
+        hidden
+      >
+        <div class="parte-card">
+          <div class="parte-header">
+            <h2 class="parte-title">
+              PARTE DE ASISTENCIA — ECEME 2do. CICLO (PARALELO "A")
+            </h2>
+            <p class="parte-meta" id="parte-faltas-meta"></p>
+          </div>
+
+          <div class="parte-body">
+            <div class="summary-kpi-grid" id="parte-faltas-kpis"></div>
+
+            <div class="control-actions" aria-label="Acciones del parte de faltas">
+              <button type="button" class="action-btn action-btn--primary" id="btn-copy-absent-parte">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-absent-parte-label">Copiar Parte de Faltas</span>
+              </button>
+              <button type="button" class="action-btn action-btn--secondary" id="btn-reset-parte">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                Reiniciar Control
+              </button>
+            </div>
+
+            <div class="parte-table-header">
+              <h3 class="parte-section-title">
+                Personal que Falta y Ubicación (Dónde Están)
+              </h3>
+              <span class="parte-section-count" id="parte-faltas-count">33 faltas</span>
+            </div>
+
+            <ol class="absent-report-list" id="absent-report-list"></ol>
+
+            <div class="empty-state-card" id="parte-no-absences" hidden>
+              <h3 class="empty-state-title">Sin Faltas · Parte Completo</h3>
+              <p class="empty-state-text">
+                Los 33 oficiales del 2do. Ciclo (Paralelo «A») han sido registrados como PRESENTES.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Modal: Determinar dónde está un oficial -->
@@ -1414,6 +1893,25 @@
         const countPresentEl = document.getElementById('count-present');
         const countAbsentEl = document.getElementById('count-absent');
 
+        const tabControl = document.getElementById('tab-control');
+        const tabParteFaltas = document.getElementById('tab-parte-faltas');
+        const panelControl = document.getElementById('panel-control');
+        const panelParteFaltas = document.getElementById('panel-parte-faltas');
+        const tabCountControl = document.getElementById('tab-count-control');
+        const tabCountFaltas = document.getElementById('tab-count-faltas');
+
+        const btnTogglePresent = document.getElementById('btn-toggle-present');
+        const togglePresentLabel = document.getElementById('toggle-present-label');
+        const rosterHint = document.getElementById('roster-hint');
+        const allPresentEmpty = document.getElementById('all-present-empty');
+
+        const parteFaltasMeta = document.getElementById('parte-faltas-meta');
+        const parteFaltasKpis = document.getElementById('parte-faltas-kpis');
+        const parteFaltasCount = document.getElementById('parte-faltas-count');
+        const absentReportList = document.getElementById('absent-report-list');
+        const parteNoAbsences = document.getElementById('parte-no-absences');
+        const btnCopyAbsentParte = document.getElementById('btn-copy-absent-parte');
+
         const modalLocation = document.getElementById('modal-location');
         const locModalOfficer = document.getElementById('loc-modal-officer');
         const locPresetGrid = document.getElementById('loc-preset-grid');
@@ -1435,12 +1933,25 @@
         const locationState = new Array(totalPersonnel).fill('');
         const rowRefs = new Array(totalPersonnel);
         let presentCount = 0;
+        let hidePresent = true;
+        let activeTab = 'control';
         let activeLocationIdx = -1;
         let lastGeneratedReportText = '';
+        let lastAbsentReportText = '';
 
         countTotalEl.textContent = String(totalPersonnel);
         countPresentEl.textContent = '0';
         countAbsentEl.textContent = String(totalPersonnel);
+
+        function formatNow() {
+          return new Date().toLocaleString('es-BO', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        }
 
         function pulseCounter(el) {
           el.classList.remove('is-updated');
@@ -1451,11 +1962,38 @@
           }, 150);
         }
 
+        function updateFilterUI() {
+          const absentCount = totalPersonnel - presentCount;
+          tabCountControl.textContent =
+            '(' + (hidePresent ? absentCount : totalPersonnel) + ')';
+          tabCountFaltas.textContent = '(' + absentCount + ')';
+
+          btnTogglePresent.setAttribute('aria-pressed', String(hidePresent));
+          if (hidePresent) {
+            btnTogglePresent.classList.remove('action-btn--secondary');
+            btnTogglePresent.classList.add('action-btn--filter-active');
+            togglePresentLabel.textContent = 'Solo Faltan (Ocultar Presentes)';
+            rosterHint.textContent =
+              'Toca un nombre para marcar Presente (desaparece de la lista y solo quedan los que faltan). Usa «Lugar» para registrar dónde está.';
+          } else {
+            btnTogglePresent.classList.remove('action-btn--filter-active');
+            btnTogglePresent.classList.add('action-btn--secondary');
+            togglePresentLabel.textContent = 'Mostrando Todos (33)';
+            rosterHint.textContent =
+              'Mostrando los 33 oficiales. Toca un nombre para alternar entre Presente y Falta.';
+          }
+
+          allPresentEmpty.hidden = !(hidePresent && absentCount === 0);
+        }
+
         function updateDashboard() {
+          const absentCount = totalPersonnel - presentCount;
           countPresentEl.textContent = String(presentCount);
-          countAbsentEl.textContent = String(totalPersonnel - presentCount);
+          countAbsentEl.textContent = String(absentCount);
           pulseCounter(countPresentEl);
           pulseCounter(countAbsentEl);
+          updateFilterUI();
+          renderParteFaltas();
         }
 
         function syncOfficerRow(idx) {
@@ -1465,6 +2003,10 @@
           const isPresent = attendanceState[idx];
           const where = locationState[idx];
 
+          ref.row.classList.toggle(
+            'is-hidden-present',
+            hidePresent && isPresent
+          );
           ref.button.classList.toggle('is-present', isPresent);
           ref.button.setAttribute('aria-pressed', String(isPresent));
           ref.statusSpan.innerHTML = isPresent
@@ -1480,6 +2022,173 @@
             ref.whereSpan.classList.remove('is-visible');
             ref.locBtn.classList.remove('has-location');
           }
+        }
+
+        function syncAllVisibility() {
+          for (let i = 0; i < totalPersonnel; i++) {
+            const ref = rowRefs[i];
+            if (ref) {
+              ref.row.classList.toggle(
+                'is-hidden-present',
+                hidePresent && attendanceState[i]
+              );
+            }
+          }
+          updateFilterUI();
+        }
+
+        function switchTab(tabName) {
+          activeTab = tabName;
+          const isControl = tabName === 'control';
+
+          tabControl.classList.toggle('is-active', isControl);
+          tabControl.setAttribute('aria-selected', String(isControl));
+          panelControl.hidden = !isControl;
+
+          tabParteFaltas.classList.toggle('is-active', !isControl);
+          tabParteFaltas.setAttribute('aria-selected', String(!isControl));
+          panelParteFaltas.hidden = isControl;
+
+          if (!isControl) {
+            renderParteFaltas();
+          }
+        }
+
+        function renderParteFaltas() {
+          const timestampStr = formatNow();
+          const absentCount = totalPersonnel - presentCount;
+          const presentPct = Math.round((presentCount / totalPersonnel) * 100);
+          const absentPct = 100 - presentPct;
+
+          parteFaltasMeta.textContent =
+            'Actualizado: ' + timestampStr + ' · Solo personal que falta y su ubicación';
+
+          parteFaltasKpis.innerHTML =
+            '<div class="summary-kpi">' +
+            '<span class="summary-kpi-label">EFECTIVO TOTAL</span>' +
+            '<span class="summary-kpi-num">' +
+            totalPersonnel +
+            '</span>' +
+            '<span class="summary-kpi-pct">100%</span>' +
+            '</div>' +
+            '<div class="summary-kpi summary-kpi--present">' +
+            '<span class="summary-kpi-label">PRESENTES</span>' +
+            '<span class="summary-kpi-num">' +
+            presentCount +
+            '</span>' +
+            '<span class="summary-kpi-pct">' +
+            presentPct +
+            '%</span>' +
+            '</div>' +
+            '<div class="summary-kpi summary-kpi--absent">' +
+            '<span class="summary-kpi-label">FALTAS</span>' +
+            '<span class="summary-kpi-num">' +
+            absentCount +
+            '</span>' +
+            '<span class="summary-kpi-pct">' +
+            absentPct +
+            '%</span>' +
+            '</div>';
+
+          parteFaltasCount.textContent =
+            absentCount + (absentCount === 1 ? ' falta' : ' faltas');
+
+          absentReportList.innerHTML = '';
+          const reportLines = [
+            'PARTE DE ASISTENCIA — ECEME 2do. CICLO (PARALELO "A")',
+            'Fecha y hora: ' + timestampStr,
+            'EFECTIVO TOTAL: ' +
+              totalPersonnel +
+              ' | PRESENTES: ' +
+              presentCount +
+              ' | FALTAS: ' +
+              absentCount,
+            ''
+          ];
+
+          if (absentCount === 0) {
+            parteNoAbsences.hidden = false;
+            reportLines.push('SIN NOVEDADES — TODO EL PERSONAL PRESENTE.');
+            lastAbsentReportText = reportLines.join('\n');
+            return;
+          }
+
+          parteNoAbsences.hidden = true;
+          reportLines.push('PERSONAL QUE FALTA Y SU UBICACIÓN:');
+
+          const fragment = document.createDocumentFragment();
+          for (let i = 0; i < totalPersonnel; i++) {
+            if (attendanceState[i]) continue;
+
+            const order = String(i + 1).padStart(2, '0');
+            const fullName = PERSONAL[i];
+            const where = locationState[i];
+
+            reportLines.push(
+              order +
+                '. ' +
+                fullName +
+                ' — ' +
+                (where ? where : 'Sin ubicación registrada')
+            );
+
+            const item = document.createElement('li');
+            item.className = 'absent-report-item';
+
+            const orderEl = document.createElement('span');
+            orderEl.className = 'absent-report-order';
+            orderEl.textContent = order;
+
+            const detailsEl = document.createElement('div');
+            detailsEl.className = 'absent-report-details';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'absent-report-name';
+            nameEl.textContent = fullName;
+
+            const locEl = document.createElement('span');
+            locEl.className = where
+              ? 'absent-report-loc'
+              : 'absent-report-loc absent-report-loc--none';
+            locEl.textContent = where
+              ? 'Dónde está: ' + where
+              : 'Dónde está: Sin ubicación registrada';
+
+            detailsEl.appendChild(nameEl);
+            detailsEl.appendChild(locEl);
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = where
+              ? 'absent-report-edit-btn has-location'
+              : 'absent-report-edit-btn';
+            editBtn.setAttribute(
+              'aria-label',
+              'Indicar ubicación de ' + fullName
+            );
+            editBtn.innerHTML =
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-11a6.5 6.5 0 1 1 13 0c0 5.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>' +
+              '<span>' +
+              (where ? 'CAMBIAR' : 'LUGAR') +
+              '</span>';
+
+            editBtn.addEventListener(
+              'click',
+              (function (officerIdx) {
+                return function () {
+                  openLocationModal(officerIdx);
+                };
+              })(i)
+            );
+
+            item.appendChild(orderEl);
+            item.appendChild(detailsEl);
+            item.appendChild(editBtn);
+            fragment.appendChild(item);
+          }
+
+          absentReportList.appendChild(fragment);
+          lastAbsentReportText = reportLines.join('\n');
         }
 
         function openModal(modalEl) {
@@ -1524,6 +2233,7 @@
             btn.addEventListener('click', function () {
               locationState[idx] = label;
               syncOfficerRow(idx);
+              renderParteFaltas();
               closeModal(modalLocation);
             });
             locPresetGrid.appendChild(btn);
@@ -1617,15 +2327,7 @@
         }
 
         function openTotalsModal() {
-          const now = new Date();
-          const timestampStr = now.toLocaleString('es-BO', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit'
-          });
-
+          const timestampStr = formatNow();
           const data = buildTotalsData();
           const presentPct = Math.round((data.presentCount / data.total) * 100);
           const absentPct = 100 - presentPct;
@@ -1637,7 +2339,6 @@
 
           totalsBody.innerHTML = '';
 
-          // 1. Resumen numérico
           const kpiGrid = document.createElement('div');
           kpiGrid.className = 'summary-kpi-grid';
           kpiGrid.innerHTML =
@@ -1668,7 +2369,6 @@
             '</div>';
           totalsBody.appendChild(kpiGrid);
 
-          // 2. Desglose de dónde están
           const whereSection = document.createElement('section');
           whereSection.className = 'summary-section';
 
@@ -1803,6 +2503,7 @@
             });
 
             rowRefs[idx] = {
+              row: li,
               button: button,
               statusSpan: statusSpan,
               whereSpan: whereSpan,
@@ -1817,7 +2518,73 @@
           rosterList.appendChild(fragment);
         }
 
-        // Eventos de los botones principales
+        function copyTextWithFeedback(text, buttonEl, defaultLabel, copiedLabel) {
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                buttonEl.textContent = copiedLabel;
+                window.setTimeout(function () {
+                  buttonEl.textContent = defaultLabel;
+                }, 1800);
+              })
+              .catch(function () {
+                fallbackCopy(text, buttonEl, defaultLabel, copiedLabel);
+              });
+          } else {
+            fallbackCopy(text, buttonEl, defaultLabel, copiedLabel);
+          }
+        }
+
+        function fallbackCopy(text, buttonEl, defaultLabel, copiedLabel) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            buttonEl.textContent = copiedLabel;
+            window.setTimeout(function () {
+              buttonEl.textContent = defaultLabel;
+            }, 1800);
+          } catch (_) {
+            // Silencioso si el navegador bloquea el portapapeles
+          }
+          document.body.removeChild(ta);
+        }
+
+        // Navegación de pestañas
+        tabControl.addEventListener('click', function () {
+          switchTab('control');
+        });
+        tabParteFaltas.addEventListener('click', function () {
+          switchTab('parte-faltas');
+        });
+
+        // Filtro: ocultar presentes / mostrar todos
+        btnTogglePresent.addEventListener('click', function () {
+          hidePresent = !hidePresent;
+          syncAllVisibility();
+        });
+
+        document
+          .getElementById('btn-show-all-from-empty')
+          .addEventListener('click', function () {
+            hidePresent = false;
+            syncAllVisibility();
+          });
+
+        document
+          .getElementById('btn-reset-from-empty')
+          .addEventListener('click', function () {
+            openModal(modalReset);
+          });
+
+        // Eventos de botones principales
         document
           .getElementById('btn-totals-top')
           .addEventListener('click', openTotalsModal);
@@ -1835,6 +2602,11 @@
           .addEventListener('click', function () {
             openModal(modalReset);
           });
+        document
+          .getElementById('btn-reset-parte')
+          .addEventListener('click', function () {
+            openModal(modalReset);
+          });
 
         btnConfirmReset.addEventListener('click', performReset);
 
@@ -1844,49 +2616,30 @@
         });
 
         btnCopyReport.addEventListener('click', function () {
-          if (!lastGeneratedReportText) return;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard
-              .writeText(lastGeneratedReportText)
-              .then(function () {
-                btnCopyReport.textContent = 'Parte Copiado';
-                window.setTimeout(function () {
-                  btnCopyReport.textContent = 'Copiar Parte';
-                }, 1800);
-              })
-              .catch(function () {
-                fallbackCopy(lastGeneratedReportText);
-              });
-          } else {
-            fallbackCopy(lastGeneratedReportText);
-          }
+          copyTextWithFeedback(
+            lastGeneratedReportText,
+            btnCopyReport,
+            'Copiar Parte',
+            'Parte Copiado'
+          );
         });
 
-        function fallbackCopy(text) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            btnCopyReport.textContent = 'Parte Copiado';
-            window.setTimeout(function () {
-              btnCopyReport.textContent = 'Copiar Parte';
-            }, 1800);
-          } catch (_) {
-            // Silencioso si el navegador bloquea el portapapeles
-          }
-          document.body.removeChild(ta);
-        }
+        const copyAbsentParteLabel = document.getElementById('copy-absent-parte-label');
+        btnCopyAbsentParte.addEventListener('click', function () {
+          copyTextWithFeedback(
+            lastAbsentReportText,
+            copyAbsentParteLabel || btnCopyAbsentParte,
+            'Copiar Parte de Faltas',
+            'Parte Copiado'
+          );
+        });
 
         customLocForm.addEventListener('submit', function (e) {
           e.preventDefault();
           if (activeLocationIdx < 0) return;
           locationState[activeLocationIdx] = customLocInput.value.trim();
           syncOfficerRow(activeLocationIdx);
+          renderParteFaltas();
           closeModal(modalLocation);
         });
 
@@ -1894,6 +2647,7 @@
           if (activeLocationIdx < 0) return;
           locationState[activeLocationIdx] = '';
           syncOfficerRow(activeLocationIdx);
+          renderParteFaltas();
           closeModal(modalLocation);
         });
 
@@ -1971,6 +2725,8 @@
         }
 
         renderRoster();
+        updateFilterUI();
+        renderParteFaltas();
         hydrateNativeAppIcon();
       })();
     </script>
